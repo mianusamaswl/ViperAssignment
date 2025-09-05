@@ -7,11 +7,11 @@
 
 import Foundation
 
-protocol PostRouterProtocol {
+protocol PostRouterDelegate {
     func navigateToCreatePost(presenter: PostPresenter, selectedUser: User) -> CreatePostView
 }
 
-class PostRouter: PostRouterProtocol {
+class PostRouter: PostRouterDelegate {
     func navigateToCreatePost(presenter: PostPresenter, selectedUser: User) -> CreatePostView {
         return CreatePostView(presenter: presenter, selectedUser: selectedUser)
     }
