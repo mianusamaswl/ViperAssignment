@@ -8,12 +8,12 @@
 import Foundation
 import SwiftUI
 
-protocol PostInteractorProtocol {
+protocol PostInteractorDelegate {
     func fetchPosts() -> [Post]
     func addPost(text: String, image: UIImage?, for user: User)
 }
 
-class PostInteractor: PostInteractorProtocol {
+class PostInteractor: PostInteractorDelegate {
     private var posts: [Post] = []
     
     func fetchPosts() -> [Post]{

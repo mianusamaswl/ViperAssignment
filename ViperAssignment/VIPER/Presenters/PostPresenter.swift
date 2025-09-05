@@ -9,7 +9,7 @@ import Foundation
 import Combine
 import SwiftUI
 
-protocol PostPresenterProtocol: ObservableObject {
+protocol PostPresenterDelegate: ObservableObject {
     var posts: [Post] { get }
     var users: [User] { get }
     var selectedUser: User { get set }
@@ -18,13 +18,13 @@ protocol PostPresenterProtocol: ObservableObject {
     func createPost(text: String, image: UIImage?)
 }
 
-class PostPresenter: PostPresenterProtocol {
+class PostPresenter: PostPresenterDelegate {
     var users: [User]
     @Published var posts: [Post] = []
     @Published var selectedUser: User
-    private let interactor: PostInteractorProtocol
+    private let interactor: PostInteractorDelegate
     
-    init(interactor: PostInteractorProtocol){
+    init(interactor: PostInteractorDelegate){
         self.interactor = interactor
         self.users = [
             User(id: UUID(), name: "Alice Johnson", username: "@alice", profileImage: "person.circle"),
@@ -34,10 +34,12 @@ class PostPresenter: PostPresenterProtocol {
         self.selectedUser = users.first!
     }
     
+    /// Load Data
     func loadPosts(){
         self.posts = interactor.fetchPosts()
     }
     
+    /// Create New post
     func createPost(text: String, image: UIImage?){
         interactor.addPost(text: text, image: image, for: selectedUser)
         loadPosts()
